@@ -37,30 +37,22 @@ pub struct ProviderSettings {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Default)]
 pub enum Language {
     #[default]
-    #[serde(rename = "zh-CN")]
-    Chinese,
-    #[serde(rename = "en")]
+    #[serde(rename = "vi", alias = "zh-CN")]
+    Vietnamese,
+    #[serde(rename = "en", alias = "ja")]
     English,
-    #[serde(rename = "ja")]
-    Japanese,
 }
 
 impl Language {
-    pub fn text(
-        self,
-        chinese: &'static str,
-        english: &'static str,
-        japanese: &'static str,
-    ) -> &'static str {
+    pub fn text(self, vietnamese: &'static str, english: &'static str) -> &'static str {
         match self {
-            Self::Chinese => chinese,
+            Self::Vietnamese => vietnamese,
             Self::English => english,
-            Self::Japanese => japanese,
         }
     }
 
     pub fn product_name(self) -> &'static str {
-        self.text("Muse连接器", "MuseLink", "MuseLink")
+        "MuseLink"
     }
 }
 
@@ -174,9 +166,9 @@ impl RuntimeProfile {
     }
     pub fn window_title(&self, language: Language) -> String {
         let suffix = if self.onboarding_qa {
-            language.text(" · 首次配置验收", " · Setup QA", " · 初回設定の確認")
+            language.text(" · Kiểm tra cấu hình lần đầu", " · Setup QA")
         } else if self.is_development() {
-            language.text(" · 开发隔离", " · Development", " · 開発モード")
+            language.text(" · Chế độ phát triển", " · Development")
         } else {
             ""
         };
@@ -330,7 +322,7 @@ mod tests {
         };
         std::fs::write(profile.state_path(), r#"{"start_minimized":true}"#).unwrap();
         let mut state = profile.load_desktop().unwrap();
-        assert_eq!(state.language, Language::Chinese);
+        assert_eq!(state.language, Language::Vietnamese);
         state.language = Language::English;
         profile.save_desktop(&state).unwrap();
 
@@ -341,13 +333,13 @@ mod tests {
             profile.window_title(reopened.language),
             "MuseLink · Development"
         );
-        state.language = Language::Japanese;
+        state.language = Language::Vietnamese;
         profile.save_desktop(&state).unwrap();
-        let reopened_ja = profile.load_desktop().unwrap();
-        assert_eq!(reopened_ja.language, Language::Japanese);
+        let reopened_vi = profile.load_desktop().unwrap();
+        assert_eq!(reopened_vi.language, Language::Vietnamese);
         assert_eq!(
-            profile.window_title(reopened_ja.language),
-            "MuseLink · 開発モード"
+            profile.window_title(reopened_vi.language),
+            "MuseLink · Chế độ phát triển"
         );
         assert!(!DesktopState::default().start_minimized);
         assert!(DesktopState::default().close_to_tray);

@@ -3,7 +3,7 @@
   "productName": "MuseLink",
   "mainBinaryName": "muse-connector",
   "version": "0.3.0",
-  "identifier": "io.github.aenvo.muselink",
+  "identifier": "io.github.quanlhk-fsc-hag.muselink",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
   "app": {
     "windows": [
       {
-        "title": "Muse连接器",
+        "title": "MuseLink",
         "width": 720,
         "height": 680,
         "resizable": true,
@@ -46,9 +46,7 @@
         "installMode": "currentUser",
         "installerHooks": "windows/installer-hooks.nsh",
         "languages": [
-          "SimpChinese",
-          "English",
-          "Japanese"
+          "English"
         ]
       }
     }
@@ -57,7 +55,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ4QTU1NTI1QUFGOUFENzUKUldSMXJmbXFKVldsU0xpaW9OakRwVm1GZzZ5Y0p4alVBZ3A0VnFWblBHWkJDMFArdnJhMmV3VS8K",
       "endpoints": [
-        "https://github.com/Aenvo/MuseLink/releases/latest/download/latest.json"
+        "https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"

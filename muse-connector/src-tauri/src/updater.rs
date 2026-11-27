@@ -22,17 +22,17 @@ use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter, State};
 use tauri_plugin_updater::{Error as UpdaterError, Update, UpdaterExt};
 
-pub const RELEASES_PAGE_URL: &str = "https://github.com/Aenvo/MuseLink/releases/latest";
+pub const RELEASES_PAGE_URL: &str = "https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/latest";
 const DEFAULT_MANIFEST_URL: &str =
-    "https://github.com/Aenvo/MuseLink/releases/latest/download/latest.json";
-const CHANGELOG_RAW_ZH_URL: &str =
-    "https://raw.githubusercontent.com/Aenvo/MuseLink/main/CHANGELOG.md";
+    "https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/latest/download/latest.json";
+const CHANGELOG_RAW_VI_URL: &str =
+    "https://raw.githubusercontent.com/QuanLHK-FSC-HAG/muse-desktop/main/CHANGELOG.md";
 const CHANGELOG_RAW_EN_URL: &str =
-    "https://raw.githubusercontent.com/Aenvo/MuseLink/main/CHANGELOG.en.md";
-const CHANGELOG_WEB_ZH_URL: &str = "https://github.com/Aenvo/MuseLink/blob/main/CHANGELOG.md";
-const CHANGELOG_WEB_EN_URL: &str = "https://github.com/Aenvo/MuseLink/blob/main/CHANGELOG.en.md";
+    "https://raw.githubusercontent.com/QuanLHK-FSC-HAG/muse-desktop/main/CHANGELOG.en.md";
+const CHANGELOG_WEB_VI_URL: &str = "https://github.com/QuanLHK-FSC-HAG/muse-desktop/blob/main/CHANGELOG.md";
+const CHANGELOG_WEB_EN_URL: &str = "https://github.com/QuanLHK-FSC-HAG/muse-desktop/blob/main/CHANGELOG.en.md";
 
-const BUNDLED_CHANGELOG_ZH: &str = include_str!("../../../CHANGELOG.md");
+const BUNDLED_CHANGELOG_VI: &str = include_str!("../../../CHANGELOG.md");
 const BUNDLED_CHANGELOG_EN: &str = include_str!("../../../CHANGELOG.en.md");
 
 const CHECK_TIMEOUT: Duration = Duration::from_secs(20);
@@ -247,13 +247,13 @@ fn install_error_message(error: &UpdaterError) -> String {
 
 fn changelog_urls(language: Language) -> (&'static str, &'static str, &'static str, &'static str) {
     match language {
-        Language::Chinese => (
-            "zh-CN",
-            BUNDLED_CHANGELOG_ZH,
-            CHANGELOG_RAW_ZH_URL,
-            CHANGELOG_WEB_ZH_URL,
+        Language::Vietnamese => (
+            "vi",
+            BUNDLED_CHANGELOG_VI,
+            CHANGELOG_RAW_VI_URL,
+            CHANGELOG_WEB_VI_URL,
         ),
-        Language::English | Language::Japanese => (
+        Language::English => (
             "en",
             BUNDLED_CHANGELOG_EN,
             CHANGELOG_RAW_EN_URL,
@@ -753,7 +753,7 @@ mod tests {
             "version": "v0.2.2",
             "platforms": {
                 "windows-x86_64": {
-                    "url": "https://github.com/Aenvo/MuseLink/releases/download/v0.2.2/MuseLink-0.2.2-windows-x64-setup.exe",
+                    "url": "https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/download/v0.2.2/MuseLink-0.2.2-windows-x64-setup.exe",
                     "signature": "disposable-invalid-signature"
                 }
             }
@@ -777,15 +777,15 @@ mod tests {
 
     #[test]
     fn bundled_changelogs_are_embedded_and_non_empty() {
-        assert!(BUNDLED_CHANGELOG_ZH.contains("## [v0.2."));
+        assert!(BUNDLED_CHANGELOG_VI.contains("## [v0.2."));
         assert!(BUNDLED_CHANGELOG_EN.contains("## [v0.2."));
         assert_eq!(
-            changelog_urls(Language::Japanese),
+            changelog_urls(Language::Vietnamese),
             (
-                "en",
-                BUNDLED_CHANGELOG_EN,
-                CHANGELOG_RAW_EN_URL,
-                CHANGELOG_WEB_EN_URL,
+                "vi",
+                BUNDLED_CHANGELOG_VI,
+                CHANGELOG_RAW_VI_URL,
+                CHANGELOG_WEB_VI_URL,
             )
         );
     }

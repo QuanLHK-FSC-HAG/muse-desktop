@@ -1,75 +1,82 @@
-# 更新日志
+# Nhật ký thay đổi
 
-[简体中文](CHANGELOG.md) · [English](CHANGELOG.en.md) · [返回 README](README.md)
+[Tiếng Việt](CHANGELOG.md) · [English](CHANGELOG.en.md) · [Quay lại README](README.md)
 
-本文件记录 MuseLink / Muse连接器 的功能更新、安全加固与问题修复，随版本发布与推送同步维护。
+Nhật ký này ghi lại các cập nhật tính năng, tăng cường bảo mật và sửa lỗi của MuseLink, được đồng bộ với các lần đẩy lên repo và các bản phát hành.
+
+## [Unreleased]
+
+### Thay đổi
+- **Tiếng Việt làm ngôn ngữ mặc định**: Thêm đầy đủ bản dịch tiếng Việt cho toàn bộ giao diện và đặt tiếng Việt làm mặc định khi cài mới; chỉ giữ tiếng Việt và tiếng Anh, bỏ hoàn toàn tiếng Trung và tiếng Nhật khỏi giao diện, khay hệ thống, README và CHANGELOG.
+- **README chính bằng tiếng Việt**: README mặc định của repo viết bằng tiếng Việt (kèm bản tiếng Anh), bỏ bản tiếng Trung và tiếng Nhật.
+- **Cài đặt nhanh (1 lệnh)**: Thêm mục cài đặt nhanh vào README với một lệnh duy nhất cho Windows (PowerShell) và một lệnh duy nhất cho macOS (Terminal), chạy một lần là xong từ clone tới build.
 
 ## [v0.3.0] - 2026-11-27
 
-### 新增功能
-- **应用内自动更新与同步更新日志**：
-  - **一键检查与重启更新（Windows 安装版 & Linux AppImage）**：支持启动静默检查与「关于 → 检查更新」手动检查，通过 GitHub Releases 静态 `latest.json` 与编译期固化的 Minisign 公钥验签（不走受限 REST API）；发现新版本时在右下角弹出可关闭的新版本提醒浮窗，下载与验签阶段保持现有连接不断流并展示绿色实时进度条，确认安装后安全停服（含释放 Windows 随包 `Everything.exe` 文件锁）并自动重启完成升级；Windows 免安装便携版、Linux `.deb` 与 macOS/源码构建统一通过静态 `latest.json` 比对版本号，正常提供新版本提醒、更新详情与直达 GitHub Releases 下载。
-  - **内嵌更新日志与更新详情弹窗**：「关于」页按钮调整为纯文字「更新日志」、「GitHub」与「检查更新」；点击「更新日志」或右下角浮窗的「更新详情」均在应用内弹窗展示，随界面语言自动切换（日语回退英文日志）、自动过滤未发布草稿与跨语言导航头，采用本地内嵌秒开 + 后台静默同步 GitHub 最新日志（并以 `latest.json` 更新说明兜底），标题栏附外链图标直达 GitHub。
-  - **三平台自动发布流水线**：新增 `.github/workflows/release.yml` 与 `generate-updater-manifest.ps1`，推送 `v*` 标签后并行在 Windows、Ubuntu 22.04 与 macOS 上运行测试，自动打包 Windows 便携版、签名 NSIS 安装包、Linux 签名 AppImage / `.deb` 与 macOS Universal `.dmg` / `.app.zip`，统一生成双平台自动更新清单 `latest.json` 与全产物 `SHA256SUMS.txt` 挂载至 Draft Release。
-- **Linux 支持**：MuseLink 现已可在 Linux 上构建和运行，覆盖文件 API（列出 / 读取 / 写入 / 新建文件夹）与 Tailscale / Cloudflare 隧道配置。本机命令执行仍仅支持 Windows。
-- **macOS 支持**：MuseLink 现已可在 macOS（Apple Silicon & Intel）上运行，覆盖文件 API（列出 / 读取 / 写入 / 新建文件夹）与 Tailscale / Cloudflare 隧道配置（自动发现 Tailscale 应用包与 Homebrew 安装），并提供 Universal `.dmg` 与 `.app.zip` 预构建包。本机命令执行仍仅支持 Windows；macOS 包未做 Apple 签名/公证，首次打开需在「系统设置 → 隐私与安全性」中放行。
-- **日语本地化**：新增日语（`ja`）语言选项，界面全部文本（含自动更新与更新日志弹窗）、托盘与接入说明均支持日语显示，可在「设置 → 常规」中切换；并新增日语 README 与界面预览图。
+### Mới thêm
+- **Trình cập nhật tự động trong app & hộp thoại nhật ký thay đổi đồng bộ**:
+  - **Kiểm tra & khởi động lại để cập nhật (bản cài Windows & Linux AppImage)**: Thêm kiểm tra cập nhật âm thầm khi khởi động và nút **Kiểm tra cập nhật** thủ công trên trang **Giới thiệu**, dựa trên manifest tĩnh `latest.json` của GitHub Releases và khóa công khai Minisign cố định lúc biên dịch (tránh giới hạn tốc độ của REST API ẩn danh). Phiên bản mới hiện trong thẻ góc dưới-phải có thể đóng được; quá trình tải hiển thị thanh tiến trình màu xanh theo thời gian thực trong khi các kết nối đang hoạt động không bị gián đoạn; khi cài đặt sẽ dừng hẳn các dịch vụ (kể cả `Everything.exe` được quản lý trên Windows) rồi tự động khởi động lại vào bản mới. Các bản Windows portable, Linux `.deb` và macOS/build từ mã nguồn kiểm tra cùng file `latest.json` tĩnh qua SemVer nên vẫn nhận được cảnh báo cập nhật, ghi chú phát hành và link tải trực tiếp.
+  - **Hộp thoại nhật ký thay đổi & ghi chú phát hành đồng bộ trong app**: Đổi các nút trên trang **Giới thiệu** thành dạng ghost **Nhật ký thay đổi**, **GitHub** và **Kiểm tra cập nhật**. Cả **Nhật ký thay đổi** và **Ghi chú phát hành** đều mở hộp thoại trong app, hiển thị theo ngôn ngữ giao diện (tiếng Nhật sẽ dùng bản nhật ký tiếng Anh), ẩn mục `[Unreleased]` và phần đầu trang, hiển thị ngay lập tức từ bản sao kèm theo, âm thầm đồng bộ từ GitHub (dự phòng bằng ghi chú trong `latest.json`), và có biểu tượng link tới GitHub ở đầu hộp thoại.
+  - **Quy trình phát hành tự động đa nền tảng**: Thêm `.github/workflows/release.yml` và `generate-updater-manifest.ps1` để chạy kiểm thử và build song song các gói Windows đã ký (ZIP portable + NSIS), Linux đã ký (AppImage Ubuntu 22.04 + `.deb`) và macOS Universal (`.dmg` + `.app.zip`) khi gắn thẻ `v*`, đồng thời tạo manifest cập nhật `latest.json` và file `SHA256SUMS.txt` đầy đủ lên bản nháp GitHub Release.
+- **Hỗ trợ Linux**: MuseLink giờ build và chạy được trên Linux, gồm API tệp (list / read / write / mkdir) và thiết lập tunnel Tailscale / Cloudflare. Thực thi lệnh trong sandbox vẫn chỉ có trên Windows.
+- **Hỗ trợ macOS**: MuseLink giờ build và chạy được trên macOS (Apple Silicon & Intel), gồm API tệp (list / read / write / mkdir) và thiết lập tunnel Tailscale / Cloudflare (tự phát hiện gói ứng dụng Tailscale và bản cài Homebrew), kèm gói Universal `.dmg` và `.app.zip` build sẵn. Thực thi lệnh trong sandbox vẫn chỉ có trên Windows; gói macOS chỉ ký ad-hoc, chưa notarize (cho phép trong **Cài đặt hệ thống → Quyền riêng tư & Bảo mật** khi mở lần đầu).
+- **Bản địa hóa tiếng Nhật**: Thêm locale tiếng Nhật (`ja`) bao phủ toàn bộ giao diện (kể cả hộp thoại cập nhật và nhật ký thay đổi), khay hệ thống và hướng dẫn thiết lập Muse, chọn được trong **Cài đặt → Chung**, kèm README tiếng Nhật và ảnh chụp màn hình xem trước.
 
 ## [v0.2.2] - 2026-11-27
 
-### 优化与新增
-- **大幅提升 `/agent/v1/read` 读取上限并支持分片读取与原始二进制直传（解决 #4）**：
-  - **整文件 JSON 读取上限提升至 10 MiB**：原 2 MiB 上限提升至 10 MiB（与写入上限对齐），老连接器无需修改配置即可直接读取常见高分辨率图片；超限返回 HTTP `413` 并附带 `size`、`max_bytes`、`chunked_supported`、`recommended_limit`、`raw_supported` 与 `recommended_raw_limit` 引导分片重试；旧版 `/api/read` 仍保持 2 MiB 兼容。
-  - **支持 `offset` / `limit` 分片读取（无总文件大小硬上限）**：在同一已校验操作系统句柄上按字节偏移分段读取，JSON 分片默认 2 MiB、单片上限 4 MiB，返回 `offset`、`bytes_read`、`total_size`、`next_offset`、`has_more` 与 `etag`；支持 `if_match` 查询参数或 `If-Match` 请求头（兼容带引号的 `ETag`），若读取中途文件发生变更返回 HTTP `409`。
-  - **支持 `raw=1` 原始二进制直传**：直接返回对应 `Content-Type` 的原始字节流（无 Base64 33% 膨胀，实测经公网隧道提速约 40%，单次上限 32 MiB，支持与 `offset`/`limit` 组合分片），通过 `ETag` 与 `X-File-*` 响应头提供完整分片元信息。
-  - **更新 Muse 接入说明（Prompt）**：同步更新中英文接入说明，指导 Muse 读取图片/二进制文件时优先使用 `raw=1`、大文件按 4 MiB 分片（或 JSON 2 MiB 分片）读取并按片重试。
+### Cải tiến & Mới thêm
+- **Nâng giới hạn đọc `/agent/v1/read`, đọc theo đoạn và tải nhị phân thô (sửa #4)**:
+  - **Nâng giới hạn đọc toàn file JSON lên 10 MiB**: Tăng từ 2 MiB lên 10 MiB (bằng giới hạn ghi) để các connector hiện có đọc được ảnh độ phân giải cao mà không cần cập nhật prompt; yêu cầu vượt giới hạn trả về HTTP `413` kèm các trường `size`, `max_bytes`, `chunked_supported`, `recommended_limit`, `raw_supported` và `recommended_raw_limit`. API cũ `/api/read` giữ giới hạn 2 MiB của v0.3.
+  - **Thêm đọc theo đoạn `offset` / `limit` (không giới hạn cứng tổng dung lượng file)**: Tìm và đọc trực tiếp từ handle hệ điều hành đã xác minh; đoạn JSON mặc định 2 MiB (tối đa 4 MiB) và trả về `offset`, `bytes_read`, `total_size`, `next_offset`, `has_more` và `etag`. Hỗ trợ tham số truy vấn `if_match` hoặc header `If-Match` (chấp nhận cả giá trị `ETag` có và không có dấu ngoặc kép) và trả về HTTP `409` nếu file thay đổi giữa chừng.
+  - **Thêm truyền nhị phân thô `raw=1`**: Truyền trực tiếp byte thô với `Content-Type` tự nhận diện, không tốn 33% overhead Base64 (nhanh hơn ~40% qua tunnel, tối đa 32 MiB mỗi yêu cầu, kết hợp được với `offset`/`limit`), kèm header metadata `ETag` và `X-File-*`.
+  - **Cập nhật hướng dẫn kết nối Muse (Prompt)**: Cập nhật hướng dẫn thiết lập song ngữ để Muse ưu tiên dùng `raw=1` cho file nhị phân/ảnh, dùng đoạn thô 4 MiB (hoặc đoạn JSON 2 MiB) cho file lớn, truyền `if_match` và thử lại từng đoạn khi kết nối rớt tạm thời.
 
 ## [v0.2.1] - 2026-11-25
 
-### 优化与新增
-- **桌面界面全面改版与信息架构重构**：
-  - **组件视觉升级**：`Switch` 开启态升级为鲜明绿色（`#48C52C`）+ 白色滑块；`Input`、`Select` 与概览公网地址框统一调整为透明底仅描边风格，悬停时描边平滑提亮；日志搜索框新增内置放大镜图标与「查找记录…」占位提示；危险操作（撤销令牌、收回会话授权）使用红色语义强调；全站卡片与表单间距统一校准。
-  - **连接页与首次配置重构**：顶部独立「指引 / 开始指引」卡片，设备名称改为清爽的行内布局，将「Muse 接入说明」（复制说明/复制专用令牌）整合至连接页底部，操作按钮左主右次排布更清晰；首次配置浮窗第 3 步将「复制接入说明」与「复制专用令牌」并排置于正文操作区，底部专注流程推进。
-  - **文件权限页聚焦**：将「保存授权」提至卡片标题栏右侧，移除原索引与令牌运维杂项，专注权限范围与本机命令执行开关。
-  - **日志页精简**：将时间范围筛选提至一级筛选条，与结果、类型、带图标搜索框单行排布，右上角保留单一「暂停同步 / 继续同步」主按钮。
-  - **设置页重构为「常规」与「数据」两大板块**：统一收纳本机数据、本机文件索引（状态·占用、清除/重建、打开索引目录）、日志数据（实时磁盘占用、一键清除日志、筛选导出、打开目录）与本机令牌（撤销、轮换、打开目录）。
-  - **优化启动与托盘行为**：开机自启默认关闭，开启自启后登录 Windows 时通过 `--autostart` 静默启动到托盘；平时手动打开程序正常弹出主窗口；「设置 → 常规」改为可配置的「关闭时最小化到托盘」（默认开启，关闭该项后点窗口关闭按钮直接安全退出程序）。
-- **移除 Cloudflare 临时隧道（Quick Tunnel）**：该路径在实际接入 Muse 时会被边缘策略拦截且地址不固定，现已从前端与后端彻底移除，统一聚焦 Tailscale Funnel 与 Cloudflare 命名隧道（自有域名）；旧配置中若曾保存 `cloudflare_quick` 会自动平滑回退到 Tailscale Funnel。
-- **命令审批与执行状态实时长轮询**：`GET /agent/v1/exec/{job_id}` 新增可选参数 `?wait_ms=`（默认 `0` 保持兼容，上限 `25000` ms，推荐 `20000` ms），异步等待期间不占用请求槽位与权限锁；在本机弹窗点击「允许」或「拒绝」、审批超时或命令结束时毫秒级即时唤醒返回，无需再切回聊天手动通知 Muse。
-- **更新 Muse 接入说明（Prompt）**：同步更新中英文接入说明，明确指导 Muse 在收到 `awaiting_approval` 或 `running` 状态时保持工作流不中断，直接使用 `?wait_ms=20000` 持续轮询至终态，并内置 `expired` / `denied` 处理与连续轮询上限兜底（已有连接器用户可重新复制接入说明发送给 Muse 更新指令）。
-- **审批弹窗倒计时归零防误点**：审批倒计时归零后自动禁用操作按钮，避免超时瞬间误触发。
-- **可筛选日志导出与日志目录直达**：在「设置 → 数据 → 日志数据」提供「清除日志」「导出日志」弹窗与「打开目录」入口；支持按日志范围（全部日志 / 文件操作 / 命令执行 / 全部访问 / 运行日志）、结果、时间范围与关键词筛选导出为 `JSONL` 或 `CSV`（UTF-8 BOM），经系统保存对话框写入并做双重令牌脱敏兜底；「打开目录」直接定位本机日志文件与 10 MiB 轮转历史。
-- **开源许可证与合规补齐**：新增仓库根目录 [LICENSE](LICENSE)（MIT License），同步 `package.json`、`Cargo.toml`、中英文 README、第三方组件声明及安装包/便携版随附许可证。
+### Cải tiến & Mới thêm
+- **Thiết kế lại toàn bộ UI/UX & cấu trúc thông tin**:
+  - **Tinh chỉnh component**: Đổi màu track của `Switch` khi bật thành `#48C52C` với nút gạt màu trắng; đổi `Input`, `Select` và ô URL endpoint trên trang Tổng quan sang kiểu chỉ viền trong suốt với viền sáng hơn khi hover; thêm ô tìm kiếm có biểu tượng trong trang Nhật ký; tô đỏ các thao tác nguy hiểm (Thu hồi token, Thu hồi quyền theo phiên) theo màu ngữ nghĩa; căn chỉnh khoảng cách thẻ và form trên mọi trang.
+  - **Làm lại trang Kết nối & hướng dẫn thiết lập**: Thêm thẻ **Hướng dẫn thiết lập** riêng ở đầu trang, gọn **Tên thiết bị** thành một hàng inline, chuyển **Hướng dẫn kết nối Muse** (sao chép hướng dẫn / sao chép token) vào trang Kết nối, thống nhất thứ bậc nút chính/phụ, đặt nút **Sao chép hướng dẫn** và **Sao chép token chuyên dụng** cạnh nhau trong bước 3 của hướng dẫn thiết lập.
+  - **Trang Quyền truy cập tệp tập trung hơn**: Chuyển **Lưu quyền** lên đầu thẻ, chuyển việc bảo trì chỉ mục và token sang Cài đặt, chỉ tập trung vào thư mục/ổ đĩa được ủy quyền và thực thi lệnh cục bộ.
+  - **Trang Nhật ký gọn hơn**: Đưa bộ lọc khoảng thời gian lên thành thanh lọc chính một hàng cùng với bộ lọc kết quả, phạm vi và ô tìm kiếm theo biểu tượng, với một nút thao tác duy nhất **Tạm dừng đồng bộ / Tiếp tục đồng bộ**.
+  - **Cài đặt chia thành Chung & Dữ liệu**: Gom thư mục dữ liệu cục bộ, chỉ mục tệp cục bộ (trạng thái, dung lượng đĩa, xóa/xây lại, mở thư mục chỉ mục), dữ liệu nhật ký (dung lượng đĩa, xóa nhật ký, xuất có lọc, mở thư mục) và token cục bộ (thu hồi, xoay, mở thư mục) vào mục **Dữ liệu**.
+  - **Cải tiến khởi động & hành vi khay**: Tự khởi động tắt mặc định và mở âm thầm vào khay qua `--autostart` khi bật; mở thủ công luôn hiện cửa sổ chính; thay nút bật thu nhỏ khi khởi động bằng **Thu nhỏ vào khay khi đóng** (bật mặc định; tắt đi thì đóng cửa sổ sẽ thoát hẳn).
+- **Bỏ Cloudflare quick tunnel**: Bỏ tùy chọn quick tunnel `trycloudflare.com` khỏi cả giao diện và backend Rust sau khi xác nhận nó không ổn định với Muse; MuseLink giờ tập trung vào Tailscale Funnel và Cloudflare named tunnel (tự động dùng Tailscale Funnel khi tải cấu hình cũ `cloudflare_quick`).
+- **Long-polling thời gian thực cho phê duyệt lệnh và trạng thái thực thi**: `GET /agent/v1/exec/{job_id}` giờ hỗ trợ tham số truy vấn tùy chọn `?wait_ms=` (mặc định `0` để tương thích hoàn toàn, tối đa `25000` ms, nên dùng `20000` ms). Việc chờ chạy bất đồng bộ mà không giữ slot yêu cầu hay khóa truy cập, thức dậy ngay khi bạn bấm **Cho phép** hoặc **Từ chối**, khi phê duyệt hết hạn, hoặc khi job hoàn thành — không cần trả lời trong chat sau khi phê duyệt trên Windows.
+- **Cập nhật hướng dẫn kết nối Muse (Prompt)**: Cập nhật hướng dẫn connector cả tiếng Anh và tiếng Trung để Muse tiếp tục poll `GET /agent/v1/exec/<job_id>?wait_ms=20000` liên tục cho tới trạng thái cuối thay vì dừng chờ trả lời thủ công, với xử lý rõ ràng cho `expired` / `denied` và giới hạn poll có chặn trên (người dùng hiện tại có thể sao chép lại và gửi hướng dẫn đã cập nhật cho Muse).
+- **Ngăn bấm nhầm khi phê duyệt hết hạn**: Vô hiệu hóa nút trên hộp thoại phê duyệt khi đếm ngược về 0 giây.
+- **Xuất nhật ký có lọc & lối tắt thư mục nhật ký**: Thêm **Xóa nhật ký**, hộp thoại **Xuất nhật ký** và **Mở thư mục** trong **Cài đặt → Dữ liệu → Dữ liệu nhật ký**. Lọc theo phạm vi nhật ký (Tất cả / Tệp / Thực thi lệnh / Mọi truy cập / Runtime), kết quả, khoảng thời gian và từ khóa, rồi xuất theo thứ tự thời gian dạng `JSONL` hoặc `CSV` (kèm UTF-8 BOM và che token dư thừa) qua hộp thoại lưu gốc, hoặc nhảy thẳng tới các file nhật ký 10 MiB đã xoay trên đĩa.
+- **Giấy phép mã nguồn mở MIT & thông báo**: Thêm [LICENSE](LICENSE) (Giấy phép MIT) ở gốc repo, đồng bộ `package.json`, `Cargo.toml`, README song ngữ, thông báo bên thứ ba, và kèm `LICENSE` trong gói phát hành.
 
-### 问题修复
-- **修复后台孙进程继承管道导致任务卡在 `running` 的问题**：命令主进程退出后、等待 `stdout`/`stderr` 读取线程结束前立即通过 Windows `JobObject` 清理残留子进程树，避免被继承的管道写端未关闭导致读取线程永久阻塞。
+### Sửa lỗi
+- **Sửa job kẹt ở trạng thái `running` khi tiến trình cháu tách ra giữ pipe stdio**: Hủy và giải phóng `JobObject` Windows của từng job ngay sau khi lệnh chính thoát và trước khi join các luồng đọc stdout/stderr, tránh việc handle ghi của pipe được kế thừa chặn EOF vô thời hạn.
 
 ## [v0.2.0] - 2026-11-25
 
-### 新增功能
-- **受控本机命令执行（默认关闭）**：在「文件权限 → Muse 文件工具」新增总开关与风险说明确认窗；开启后支持 Muse 通过 `/agent/v1/exec`、`/agent/v1/exec/{job_id}` 与 `/agent/v1/exec/{job_id}/cancel` 在已授权项目子目录内运行开发工具（`direct` 模式）及受控 `powershell` / `cmd`（禁止直接对盘符根目录执行）。
-- **每工作区独立 Windows 写受限沙箱**：基于 `CreateRestrictedToken(WRITE_RESTRICTED)` 与按工作区规范路径 SHA-256 派生的独立 SID，仅允许写入当前项目子目录与单任务隔离临时目录，彻底隔离不同项目与父子目录之间的写权限；配合 Windows `JobObject` 施加内存、进程数与超时限制，失败即拒、绝不静默降级无沙箱。
-- **三档风险分流与自动置顶审批弹窗**：
-  - 常见只读与项目构建/测试命令自动放行，快速命令短等待内直接返回 HTTP 200；纯只读直调命令跳过工作区写 ACL 毫秒级返回。
-  - 首次在项目内使用 Shell、安装/变更依赖或 `git push` 时，自动从托盘唤醒并临时置顶本机审批窗（120 秒未确认自动拒绝），支持「仅允许这一次」或按项目 4 小时会话免打扰（可在「文件权限 → 收回会话授权」一键撤销）。
-  - 触碰敏感目录、命令含跨目录路径（`..`）、强制推送、递归/强制删除、系统管理工具、混淆脚本或请求 `unsandboxed` 时，强制单次确认且隐藏会话免打扰。
-- **设备命名与改名回执**：支持在「连接」页为多台电脑设置独立设备名称，并自动生成改名说明与 Muse 回执确认流程。
-- **日志筛选与关于页更新日志入口**：日志页新增「命令执行」筛选；「关于」页在「前往 GitHub」左侧新增「更新日志」按钮，直达仓库最新更新日志。
+### Mới thêm
+- **Thực thi lệnh cục bộ có kiểm soát (mặc định tắt)**: Thêm nút bật kèm xác nhận rủi ro trong **Quyền truy cập tệp → Công cụ tệp Muse**. Khi bật, Muse có thể chạy công cụ phát triển (chế độ `direct`) và lệnh `powershell` / `cmd` được kiểm soát trong các thư mục con của dự án được ủy quyền qua `/agent/v1/exec`, `/agent/v1/exec/{job_id}` và `/agent/v1/exec/{job_id}/cancel` (thư mục gốc ổ đĩa bị từ chối).
+- **Sandbox Windows giới hạn ghi theo từng workspace**: Dùng `CreateRestrictedToken(WRITE_RESTRICTED)` với SID riêng suy ra từ SHA-256 cho từng đường dẫn workspace chuẩn hóa, để việc ghi chỉ giới hạn trong thư mục con của dự án đích và thư mục tạm riêng của từng job (thư mục anh em và thư mục cha không ghi được vào nhau). Áp dụng giới hạn bộ nhớ, số tiến trình và thời gian của `JobObject`, thất bại thì đóng kín mà không hạ xuống thực thi không sandbox.
+- **Mô hình rủi ro 3 tầng & hộp thoại phê duyệt tự nâng**:
+  - Lệnh chỉ đọc chuẩn và lệnh build/test của dự án chạy tự động, trả về HTTP 200 trực tiếp khi nhanh; lệnh direct chỉ đọc thuần túy bỏ qua hoàn toàn việc cập nhật ACL ghi của workspace.
+  - Lần đầu dùng shell, thay đổi dependency hoặc `git push` trong một dự án sẽ đánh thức và tạm nâng hộp thoại phê duyệt cục bộ (hết hạn 120 giây mặc định là từ chối) với **Cho phép một lần** hoặc **Cho phép dự án này trong phiên** 4 giờ (thu hồi bất cứ lúc nào trong **Quyền truy cập tệp → Thu hồi quyền theo phiên**).
+  - Đường dẫn nhạy cảm, duyệt thư mục cha (`..`), force push, xóa đệ quy/bắt buộc, công cụ quản trị hệ thống, script che giấu và yêu cầu `unsandboxed` luôn cần xác nhận một lần.
+- **Đặt tên thiết bị & biên nhận đổi tên**: Cấu hình tên thiết bị riêng trong **Kết nối** cho thiết lập nhiều máy, kèm hướng dẫn đổi tên có thể sao chép và biên nhận xác nhận của Muse.
+- **Bộ lọc nhật ký thực thi & nút Nhật ký thay đổi trong app**: Thêm bộ lọc **Thực thi lệnh** vào trang Nhật ký và nút **Nhật ký thay đổi** cạnh **Mở GitHub** trên trang **Giới thiệu**.
 
-### 安全与稳定性加固
-- **句柄级文件安全校验**：所有 Windows 文件读取与原子写入均经打开的操作系统句柄复核真实路径与属性，支持 Windows 短路径别名并防范符号链接/联接点逃逸与校验后路径替换（TOCTOU）。
-- **默认敏感路径分级保护**：默认屏蔽凭证目录（`~/.muse-bridge`、`~/.ssh`、`~/.aws`、`~/.gnupg`），并对系统目录、启动项、Shell Profile、`.gitconfig` 及程序自身目录启用默认写保护。
-- **托管子进程树自动回收**：通过 Windows `JobObject` 托管 `Everything.exe`、`cloudflared` 与命令子进程，退出或关闭开关时自动强杀整棵进程树，杜绝孤儿进程残留。
-- **令牌脱敏与权限保留**：审计与运行日志自动脱敏 `mfa_` 专用令牌；「文件」日志默认包含 `/agent/v1/*` 请求；切换文件夹/磁盘授权模式时准确保留已有权限边界；修复 base64 写入 10 MiB 大小限制校验；收紧应用 CSP；升级 `url` 依赖修复 `RUSTSEC-2026-0592`。
-- **关闭命令执行时返回明确错误码**：未开启命令执行时统一返回 HTTP 403 与 `{"error": "exec_disabled", "message": "command execution is disabled"}`。
+### Bảo mật & Ổn định
+- **Thao tác tệp xác minh qua handle**: Việc đọc và ghi nguyên tử xác minh đường dẫn và thuộc tính đối tượng thực qua handle Windows đang mở, hỗ trợ bí danh đường dẫn ngắn của Windows, đồng thời chống thoát qua symlink/junction và hoán đổi TOCTOU.
+- **Bảo vệ đường dẫn nhạy cảm nhiều lớp**: Loại trừ mặc định các thư mục chứa thông tin đăng nhập (`~/.muse-bridge`, `~/.ssh`, `~/.aws`, `~/.gnupg`) và bảo vệ ghi cho thư mục hệ thống, thư mục Startup, shell profile, `.gitconfig` và thư mục app.
+- **Dọn dẹp cây tiến trình con sạch sẽ**: Gắn các tiến trình con được quản lý `Everything.exe`, `cloudflared` và lệnh vào `JobObject` của Windows để khi thoát hoặc tắt thực thi sẽ kết thúc toàn bộ cây tiến trình, không còn tiến trình mồ côi.
+- **Che log & giữ quyền**: Tự động che token `mfa_` trong nhật ký kiểm toán/runtime; đưa endpoint `/agent/v1/*` vào nhật ký **Tệp** mặc định; giữ nguyên quyền đã cấp khi chuyển giữa chế độ thư mục và ổ đĩa; áp dụng giới hạn 10 MiB cho ghi base64; thắt chặt CSP; nâng `url` để xử lý `RUSTSEC-2026-0592`.
+- **Mã lỗi khi tắt có cấu trúc**: Trả về HTTP 403 với `{"error": "exec_disabled", "message": "command execution is disabled"}` khi thực thi lệnh đang tắt.
 
-### 工程与测试
-- 新增 Windows GitHub Actions 构建与测试工作流（含格式化门禁、前端构建、Rust 测试、符号链接/联接点逃逸与写受限沙箱内核测试）。
+### Kỹ thuật & CI
+- Thêm workflow build và kiểm thử GitHub Actions trên Windows, bao phủ định dạng, build frontend, kiểm thử Rust, kiểm thử thoát symlink/junction và kiểm thử sandbox kernel Windows thực.
 
 ## [v0.1.0] - 2026-11-24
 
-### 首个版本发布
-- **首次配置引导与文件授权**：支持选择指定文件夹或本机固定磁盘授权，后台建立 Everything 文件名索引并支持按需重建索引。
-- **Muse 专用凭证与文件接口**：提供独立于旧版 File Bridge 的 `/agent/v1` 接口与专用 `agent-token`（支持生成、复制、定位、轮换与撤销），支持搜索、列目录、读取、写入与建目录。
-- **公网隧道与托盘管理**：默认支持 Tailscale Funnel，可选 Cloudflare 临时隧道与命名隧道；支持系统托盘启停连接、访问统计与日志查看、简体中文 / English 双语界面切换。
-- **Windows 分发形态**：提供免安装便携版 ZIP、NSIS 安装程序及 `SHA256SUMS.txt` 校验文件。
+### Bản phát hành đầu tiên
+- **Thiết lập có hướng dẫn & quyền truy cập tệp**: Ủy quyền thư mục cụ thể hoặc ổ đĩa cố định cục bộ, kèm lập chỉ mục tên file nền bằng Everything và xây lại chỉ mục theo yêu cầu.
+- **Token Muse chuyên dụng & API tệp**: Endpoint `/agent/v1` riêng và `agent-token` chuyên dụng (cấp, sao chép, hiện, xoay, thu hồi) hỗ trợ tìm kiếm, liệt kê, đọc, ghi và tạo thư mục.
+- **Tunnel công khai & điều khiển khay**: Tailscale Funnel mặc định, cộng thêm Cloudflare quick và named tunnel, điều khiển bắt đầu/dừng từ khay, thống kê truy cập và nhật ký, giao diện tiếng Anh / tiếng Trung giản thể.
+- **Phân phối Windows**: Gói ZIP portable, trình cài NSIS và `SHA256SUMS.txt`.

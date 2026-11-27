@@ -117,39 +117,13 @@ export function agentTrial(t: Translate, policy: FileAccessPolicy | null, prefer
 export function deviceRenameBrief(language: Language, origin: string, deviceName: string, id: string) {
   const endpoint = `${origin}/agent/v1/device-name/confirm`;
   const body = JSON.stringify({ update_id: id });
-  if (language === "ja") return `HTTPS アドレスが ${origin} の既存の Custom Connector を見つけて、表示名を「Muse 本機ファイル - ${deviceName}」に更新し、コネクタの指示内のデバイス名も「${deviceName}」に更新してください。既存のエンドポイント、ツール、認証情報はそのまま使ってください。コネクタを特定できない、または更新できない場合は、止めて私に知らせてください。
-変更が成功したら、このコネクタの既存の専用認証情報を使って、Content-Type: application/json、ボディ ${body} で POST ${endpoint} を送信してください。確認が失敗した場合は、HTTP ステータスとエラーを報告してください。`;
   if (language === "en") return `Find my existing Custom Connector for ${origin}. Rename it to “Muse Local Files - ${deviceName}” and use “${deviceName}” as the device name in its instructions. Keep its existing endpoint, tools, and credentials. If you cannot identify or update that connector, stop and tell me.
 After the change succeeds, use this connector's existing dedicated credential to send POST ${endpoint} with Content-Type: application/json and body ${body}. If the confirmation fails, report the HTTP status and error.`;
-  return `请找到 HTTPS 地址为 ${origin} 的现有 Custom Connector，把显示名称更新为「Muse 本机文件 - ${deviceName}」，并把连接器指令中的设备名称更新为「${deviceName}」。沿用原有地址、工具和专用凭证。如果无法确定连接器或无法修改，请停下来告诉我。
-改名成功后，请使用该连接器已有的专用凭证发送 POST ${endpoint}，Content-Type 为 application/json，请求体为 ${body}。回执失败时，请告诉我实际 HTTP 状态码和错误。`;
+  return `Tìm Custom Connector hiện có của tôi cho ${origin}. Đổi tên nó thành “Muse Local Files - ${deviceName}” và dùng “${deviceName}” làm tên thiết bị trong hướng dẫn của connector. Giữ nguyên endpoint, công cụ và thông tin xác thực hiện có. Nếu không xác định hoặc không cập nhật được connector đó, hãy dừng lại và báo cho tôi.
+Sau khi thay đổi thành công, dùng thông tin xác thực chuyên dụng hiện có của connector này để gửi POST ${endpoint} với Content-Type: application/json và body ${body}. Nếu xác nhận thất bại, hãy báo mã trạng thái HTTP và lỗi.`;
 }
 
 export function connectorBrief(language: Language, origin: string, trialInstruction: string, deviceName: string, execEnabled = false) {
-  if (language === "ja") {
-    const introduction = deviceName
-      ? `デバイス「${deviceName}」用に、名前が「Muse 本機ファイル - ${deviceName}」の Custom Connector を設定してください。HTTPS ベース URL は ${origin}、API プレフィックスは /agent/v1 です。
-コネクタを作成または名前変更する前に、デバイス名を私に確認してください。この URL を使うコネクタが既にある場合は、その表示名を更新してください。要求された名前が別の URL で使われている場合は、進める前に別の名前を選ばせてください。
-このコネクタはデバイス「${deviceName}」専用です。私がデバイスを指定していない、または名前が曖昧な場合は、どのデバイスを使うか聞いてください。このデバイスを名指しした場合は、このコネクタだけを使ってください。利用できない場合は、その旨を報告し、別のデバイスへ切り替えないでください。以下のセットアップテストにはこのコネクタを使ってください。`
-      : `名前が「Muse 本機ファイル」の Custom Connector を設定してください。HTTPS ベース URL は ${origin}、API プレフィックスは /agent/v1 です。`;
-    const execSection = execEnabled ? `
-- POST /agent/v1/exec は、許可済みプロジェクトのサブフォルダー内でコマンドを実行します（ドライブのルート直下は不可）。{"root":"alias","cwd":"プロジェクトフォルダーの相対パス","mode":"direct","program":"git","args":["status"],"reason":"意図の要約"} の形式を優先してください。シェルのパイプラインやスクリプトには、program/args の代わりに mode を "powershell" または "cmd" にして "command" を渡してください。コマンドは既定で Windows の書き込み制限付きサンドボックス内で実行されます。高速で自動許可されるコマンドは HTTP 200 を直接返します。長時間かかるジョブや承認が必要なジョブは、job_id、status（"running" または "awaiting_approval"）、retry_after_ms とともに HTTP 202 を返します。status が "awaiting_approval" または "running" の間は、止まってチャットでの私の返信を待たないでください。承認ダイアログは Windows 上に自動で表示されます（120 秒でタイムアウト）。status が終端状態（"completed"、"failed"、"timed_out"、"cancelled"、"denied"、"expired"）になるまで、GET /agent/v1/exec/<job_id>?wait_ms=20000 をすぐにポーリングし続けてください。私が承認または拒否するか、ジョブが終われば、エンドポイントは即座に返ります。status が "expired" または "denied" になった場合は、自動で再試行せず、その旨を明確に報告してください。ポーリングの上限は "awaiting_approval" で連続 8 回、"running" で連続 18 回までとし、それでも終わらない場合は job_id と現在の status を報告し、POST /agent/v1/exec/<job_id>/cancel で中止するか尋ねてください。` : "";
-    return `${introduction}
-専用の agent-token はセキュリティカードで収集してください。各リクエストには Authorization: Bearer <token> を送ってください。トークンは別々に保管し、${origin}/agent/v1/ へのリクエストにだけ使ってください。会話には結果だけを表示してください。
-
-API は JSON を返します。POST リクエストでは Content-Type: application/json を送り、GET のクエリパラメータは URL エンコードしてください。root には許可済みの別名を、path にはその中の相対パスを使ってください。
-- GET /agent/v1/roots は roots.search、roots.read、roots.write を返し、それぞれその操作に許可された別名を列挙します。
-- GET /agent/v1/locations/desktop は Windows デスクトップの root、path、absolute_path を返します。デスクトップが許可範囲内にある場合、その場所の特定に使ってください。
-- POST /agent/v1/search は {"name":"ファイル名の一部","limit":30} を受け付けます。任意フィールド: root、extensions、modified_since_ms、modified_before_ms、cursor。ドライブ文字が分かる場合は、その root 別名を先に渡してください。結果には hits、complete、scanning、backend、scopes、任意の next_cursor と retry_after_ms が含まれます。各ヒットには root、path、kind、size、modified_ms があります。scanning が true の間は、現在の結果とまだインデックス中のスコープを示し、retry_after_ms 待ってから再試行してください。インデックスが未完了、または complete が false の場合は、カバー範囲が不完全だと伝えてください。ページングする場合は next_cursor を cursor として渡し、他のクエリパラメータは同じに保ってください。
-- search が error search_index_cleared とともに HTTP 409 を返した場合は、MuseLink の「設定 → データ」を開いて「インデックスを再作成」を選択するようユーザーに伝えてください。再検索する前にユーザーを待ってください。
-- GET /agent/v1/list?root=<alias>&path=<相対フォルダー> はフォルダーを一覧します。ルートを一覧する場合は path を空にしてください。
-- GET /agent/v1/read?root=<alias>&path=<相対ファイル> は、最大 10 MiB のファイルについて encoding（"text" または "base64"）と content を返します。画像やバイナリファイルでは、&raw=1 を付けて生バイトを直接受け取る方法を優先してください（Base64 の膨張がなく、メタデータは Content-Type、ETag、X-File-* ヘッダーに入ります）。4 MiB を超えるファイル、または HTTP 413 の後は、&offset=<バイト>&limit=<バイト> でチャンク読み取りしてください（推奨: &raw=1&limit=4194304、JSON チャンクなら &limit=2097152、JSON 1 チャンク最大 4 MiB）。後続チャンクには &if_match=<etag> を渡して同時編集に備え、チャンクが転送途中で切れた場合は、そのチャンクだけを再試行してください。
-- POST /agent/v1/write は {"root":"alias","path":"相対ファイル","content":"ファイル内容","encoding":"text"} を受け付けます。encoding は base64 も使えます。ファイルの書き込みは私が明示的に頼んだ場合だけ行ってください。
-- POST /agent/v1/mkdir は {"root":"alias","path":"相対フォルダー"} を受け付けます。フォルダーの作成は私が明示的に頼んだ場合だけ行ってください。${execSection}
-
-セットアップが完了したら、コネクタを一度検証してください。${trialInstruction} リクエストが失敗した場合は、エンドポイント、HTTP ステータス、実際のエラーを報告してください。`;
-  }
-
   if (language === "en") {
     const introduction = deviceName
       ? `Set up a Custom Connector for the device “${deviceName}”, named “Muse Local Files - ${deviceName}”. Its HTTPS base URL is ${origin} and its API prefix is /agent/v1.
@@ -175,24 +149,24 @@ Verify the connector once setup is complete. ${trialInstruction} If a request fa
   }
 
   const introduction = deviceName
-    ? `请为设备「${deviceName}」配置名为「Muse 本机文件 - ${deviceName}」的 Custom Connector。HTTPS 地址为 ${origin}，接口前缀为 /agent/v1。
-创建或改名前请向我确认设备名称。若此地址已有连接器，请更新它的显示名称。若同名连接器指向其他地址，请先让我选择一个不同的名称。
-此连接器只对应设备「${deviceName}」。若我没有指定设备，或名称有歧义，请先问我要用哪台。点名这台设备时，只使用此连接器。若设备不可用，请报告情况，不要自动换到其他设备。下方的接入试用请使用此连接器。`
-    : `请配置一个名为「Muse 本机文件」的 Custom Connector。HTTPS 地址为 ${origin}，接口前缀为 /agent/v1。`;
+    ? `Thiết lập một Custom Connector cho thiết bị “${deviceName}”, tên là “Muse Local Files - ${deviceName}”. URL gốc HTTPS của nó là ${origin} và tiền tố API là /agent/v1.
+Hãy xác nhận tên thiết bị với tôi trước khi tạo hoặc đổi tên connector. Nếu đã có connector dùng URL này, hãy cập nhật tên hiển thị của nó. Nếu tên yêu cầu đã tồn tại cho một URL khác, hãy hỏi tôi chọn một tên khác trước khi tiếp tục.
+Connector này chỉ phục vụ thiết bị “${deviceName}”. Hãy hỏi tôi nên dùng thiết bị nào nếu tôi chưa chỉ định hoặc tên không rõ ràng. Nếu tôi gọi tên thiết bị này, chỉ dùng connector này. Nếu nó không khả dụng, hãy báo lại và đừng chuyển sang thiết bị khác. Dùng connector này cho bước kiểm tra thiết lập bên dưới.`
+    : `Thiết lập một Custom Connector tên là “Muse Local Files”. URL gốc HTTPS của nó là ${origin} và tiền tố API là /agent/v1.`;
   const execSection = execEnabled ? `
-- POST /agent/v1/exec 在已授权的具体项目子目录内执行命令（不可直接传盘符根目录）。优先使用直调模式：{"root":"目录别名","cwd":"项目相对路径","mode":"direct","program":"git","args":["status"],"reason":"简要意图"}；需要管道或脚本时把 mode 设为 "powershell" 或 "cmd" 并传 "command"。命令默认运行在 Windows 写受限沙箱中。快速且免审批的命令会直接返回 HTTP 200 与完整输出；耗时或需人工审批的任务返回 HTTP 202（含 job_id、status 为 "running" 或 "awaiting_approval"、retry_after_ms）。若状态为 "awaiting_approval" 或 "running"，不要中断当前工作流或停下来等我在聊天里回复——电脑端会自动置顶弹出审批窗（120 秒有效），请直接持续轮询 GET /agent/v1/exec/<job_id>?wait_ms=20000 直到进入终态（"completed"、"failed"、"timed_out"、"cancelled"、"denied"、"expired"）；我一旦在电脑上点允许/拒绝或任务结束，该接口会立刻返回，无需我回聊天报备。若状态变为 "expired"（审批超时）或 "denied"（已拒绝），请直接告知我，不要自动重试。轮询请设上限："awaiting_approval" 最多连续 8 次，"running" 最多连续 18 次；达到上限仍未结束时，汇报 job_id 与当前状态，并询问是否通过 POST /agent/v1/exec/<job_id>/cancel 中止。` : "";
+- POST /agent/v1/exec chạy một lệnh bên trong thư mục con của dự án đã được cấp quyền (không bao giờ chạy trực tiếp ở thư mục gốc của ổ đĩa). Ưu tiên dùng {"root":"alias","cwd":"relative project folder","mode":"direct","program":"git","args":["status"],"reason":"brief intent"}. Đối với pipeline shell hoặc script, đặt mode thành "powershell" hoặc "cmd" và truyền "command" thay cho program/args. Lệnh mặc định chạy trong sandbox Windows giới hạn ghi. Lệnh nhanh được tự động cho phép sẽ trả về HTTP 200 trực tiếp; tác vụ chạy lâu hoặc cần phê duyệt sẽ trả về HTTP 202 kèm job_id, status ("running" hoặc "awaiting_approval") và retry_after_ms. Khi status là "awaiting_approval" hoặc "running", KHÔNG dừng lại và chờ tôi trả lời trong chat — hộp thoại phê duyệt sẽ tự bật lên trên Windows (hết hạn sau 120 giây). Hãy tiếp tục thăm dò GET /agent/v1/exec/<job_id>?wait_ms=20000 ngay lập tức cho đến khi status đạt trạng thái kết thúc ("completed", "failed", "timed_out", "cancelled", "denied" hoặc "expired"). Endpoint sẽ trả về ngay khi tôi phê duyệt/từ chối hoặc tác vụ kết thúc. Nếu status trở thành "expired" hoặc "denied", hãy báo rõ thay vì tự động thử lại. Giới hạn thăm dò tối đa 8 lần liên tiếp cho "awaiting_approval" và 18 lần liên tiếp cho "running"; nếu vẫn chưa xong, hãy báo job_id và status hiện tại, rồi hỏi có nên hủy qua POST /agent/v1/exec/<job_id>/cancel không.` : "";
   return `${introduction}
-请用安全卡片收集此连接专用的 agent-token，每次请求发送 Authorization: Bearer <令牌>。使用独立的凭证项，只在请求 ${origin}/agent/v1/ 下的接口时使用。对话中只显示调用结果。
+Dùng thẻ bảo mật để thu thập agent-token chuyên dụng. Gửi Authorization: Bearer <token> trong mỗi yêu cầu. Lưu trữ riêng và chỉ dùng nó cho các yêu cầu tới ${origin}/agent/v1/. Chỉ hiển thị kết quả trong cuộc trò chuyện.
 
-接口返回 JSON。POST 请求发送 Content-Type: application/json。GET 查询参数需做 URL 编码。各路径使用授权别名 root 与该别名内的相对路径 path。
-- GET /agent/v1/roots 返回 roots.search、roots.read、roots.write，各自列出对应操作的目录别名。
-- GET /agent/v1/locations/desktop 返回 root、path 和 Windows 实际桌面的 absolute_path。需要定位桌面时使用，桌面须在授权范围内。
-- POST /agent/v1/search 接收 {"name":"文件名的一部分","limit":30}。可选 root、extensions、modified_since_ms、modified_before_ms 和 cursor。知道盘符时优先传对应的 root。返回 hits、complete、scanning、backend、scopes 及可选 next_cursor、retry_after_ms。命中含 root、path、kind、size、modified_ms。若 scanning 为 true，按 retry_after_ms 等待后再查，先告知当前有哪些结果及未完成的范围。扫描未结束或 complete 为 false 时，标明覆盖还不完整。分页时把 next_cursor 作为下一次的 cursor，其余查询参数保持一致。
-- 若搜索返回 HTTP 409 且 error 为 search_index_cleared，告诉用户在桌面连接器的「设置 → 数据」中点「重新建立索引」。等待用户操作后再搜索。
-- GET /agent/v1/list?root=<目录别名>&path=<相对目录> 列出目录。列根目录时 path 填空字符串。
-- GET /agent/v1/read?root=<目录别名>&path=<相对文件> 返回 encoding（text 或 base64）和 content，整文件 JSON 读取上限为 10 MiB。读取图片或二进制文件时优先加 &raw=1 直接获取原始字节流（无 Base64 膨胀，元信息在 Content-Type、ETag 与 X-File-* 响应头中）。文件超过 4 MiB 或收到 HTTP 413 时，使用 &offset=<字节偏移>&limit=<分片字节数> 分片读取（优先 &raw=1&limit=4194304；若需 JSON 则用 &limit=2097152，JSON 单片上限 4 MiB）。后续分片携带 &if_match=<etag> 防止读取中途文件变更；若单个分片传输中断，只需重试该分片。
-- POST /agent/v1/write 接收 {"root":"目录别名","path":"相对文件","content":"文件内容","encoding":"text"}，encoding 也可以为 base64。写入仅按我的明确请求执行。
-- POST /agent/v1/mkdir 接收 {"root":"目录别名","path":"相对目录"}，仅按我的明确请求建目录。${execSection}
+API trả về JSON. Gửi Content-Type: application/json cho các yêu cầu POST và mã hóa URL cho các tham số truy vấn GET. Dùng alias đã được cấp quyền làm root và đường dẫn tương đối bên trong nó làm path.
+- GET /agent/v1/roots trả về roots.search, roots.read và roots.write, mỗi mục liệt kê các alias được cấp quyền cho thao tác đó.
+- GET /agent/v1/locations/desktop trả về root, path và absolute_path của Windows Desktop. Dùng API này để xác định vị trí Desktop nếu nó nằm trong phạm vi đã cấp quyền.
+- POST /agent/v1/search nhận {"name":"part of the file name","limit":30}. Các trường tùy chọn: root, extensions, modified_since_ms, modified_before_ms và cursor. Nếu biết ký tự ổ đĩa, hãy truyền root alias của nó trước. Kết quả gồm hits, complete, scanning, backend, scopes và next_cursor, retry_after_ms (tùy chọn). Mỗi hit có root, path, kind, size và modified_ms. Khi scanning là true, hãy hiển thị kết quả hiện tại và các scope vẫn đang được lập chỉ mục, chờ retry_after_ms rồi thử lại. Nếu quá trình lập chỉ mục chưa xong hoặc complete là false, hãy nói rằng phạm vi bao phủ chưa đầy đủ. Để phân trang, truyền next_cursor làm cursor và giữ nguyên các tham số truy vấn khác.
+- Nếu search trả về HTTP 409 kèm search_index_cleared, hãy yêu cầu người dùng mở Settings → Data trong MuseLink và chọn Rebuild index. Chờ người dùng trước khi tìm kiếm lại.
+- GET /agent/v1/list?root=<alias>&path=<relative-folder> liệt kê một thư mục. Dùng path rỗng để liệt kê thư mục gốc.
+- GET /agent/v1/read?root=<alias>&path=<relative-file> trả về encoding ("text" hoặc "base64") và content cho các tệp tối đa 10 MiB. Đối với ảnh hoặc tệp nhị phân, ưu tiên thêm &raw=1 để nhận trực tiếp các byte thô (không tốn thêm dung lượng Base64; siêu dữ liệu nằm trong các header Content-Type, ETag và X-File-*). Đối với tệp lớn hơn 4 MiB — hoặc sau HTTP 413 — hãy đọc theo từng phần bằng &offset=<bytes>&limit=<bytes> (khuyến nghị: &raw=1&limit=4194304, hoặc chia phần JSON với &limit=2097152, tối đa 4 MiB mỗi phần JSON). Truyền &if_match=<etag> cho các phần tiếp theo để đề phòng có chỉnh sửa đồng thời, và nếu một phần bị rớt giữa chừng khi truyền, chỉ thử lại phần đó.
+- POST /agent/v1/write nhận {"root":"alias","path":"relative file","content":"file content","encoding":"text"}. Encoding cũng có thể là base64. Chỉ ghi tệp khi tôi yêu cầu rõ ràng.
+- POST /agent/v1/mkdir nhận {"root":"alias","path":"relative folder"}. Chỉ tạo thư mục khi tôi yêu cầu rõ ràng.${execSection}
 
-接入后请验证一次。${trialInstruction} 若调用失败，请报告实际接口、HTTP 状态码和错误。`;
+Hãy xác minh connector sau khi thiết lập xong. ${trialInstruction} Nếu một yêu cầu thất bại, hãy báo endpoint, mã trạng thái HTTP và lỗi thực tế.`;
 }

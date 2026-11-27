@@ -1,124 +1,146 @@
 <p align="center">
-  <img src="assets/muselink-logo.png" alt="MuseLink 应用图标" width="128">
+  <img src="assets/muselink-logo.png" alt="Biểu tượng ứng dụng MuseLink" width="128">
 </p>
 
-<h1 align="center">MuseLink · Muse连接器</h1>
+<h1 align="center">MuseLink — Trình kết nối tệp Windows cho Muse</h1>
 
 <p align="center">
-  让 Muse 在你授权的文件夹和磁盘中搜索、读取、写入 Windows 本机文件，并按需在写受限沙箱与本机审批保护下执行项目命令。
-</p>
-
-<p align="center">
-  <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> ·
-  <a href="https://github.com/Aenvo/MuseLink/releases/latest">下载最新版</a> ·
-  <a href="#使用指南">使用指南</a> · <a href="#从源码构建">源码构建</a> ·
-  <a href="CHANGELOG.md">更新日志</a>
+  Cho phép Muse tìm kiếm, đọc và ghi tệp trong các thư mục và ổ đĩa Windows đã được bạn cho phép, và tùy chọn chạy lệnh của dự án trong một sandbox giới hạn quyền ghi với sự phê duyệt ngay trên máy.
 </p>
 
 <p align="center">
-  <img alt="Windows 桌面应用" src="https://img.shields.io/badge/Windows-Desktop-0078D4?logo=windows&amp;logoColor=white">
+  <a href="README.vi.md">Tiếng Việt</a> · <a href="README.en.md">English</a> ·
+  <a href="https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/latest">Tải bản mới nhất</a> ·
+  <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> · <a href="#cài-đặt-từ-mã-nguồn">Cài đặt từ mã nguồn</a> ·
+  <a href="CHANGELOG.en.md">Nhật ký thay đổi</a>
+</p>
+
+<p align="center">
+  <img alt="Ứng dụng desktop Windows" src="https://img.shields.io/badge/Windows-Desktop-0078D4?logo=windows&amp;logoColor=white">
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&amp;logoColor=white">
-  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-green"></a>
+  <a href="./LICENSE"><img alt="Giấy phép MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
 
-![Muse连接器概览页，显示连接状态、公网入口和文件访问趋势](assets/readme/zh-cn/overview.png)
+![Tổng quan MuseLink hiển thị trạng thái kết nối, điểm truy cập công khai và hoạt động tệp](assets/readme/en/overview.png)
 
-## 界面预览
+## Xem trước ứng dụng
 
-右下角的配置指引会带你完成文件授权、准备公网连接、接入 Muse 和首次试用。之后可以在「文件权限」调整目录或磁盘并按需开关本机命令执行，在「连接」复制接入说明与专用令牌，或在「设置 → 数据」管理本机文件索引、日志和专用令牌。
+Hướng dẫn cài đặt ở góc dưới bên phải sẽ đưa bạn qua các bước cấp quyền truy cập tệp, chuẩn bị kết nối công khai, kết nối Muse và dùng thử lần đầu. Quay lại **Quyền truy cập tệp** để điều chỉnh thư mục hoặc ổ đĩa đã cho phép và bật/tắt tính năng chạy lệnh trên máy, sao chép hướng dẫn kết nối và mã thông báo chuyên dụng trong **Kết nối**, hoặc quản lý chỉ mục tệp trên máy, nhật ký và mã thông báo trong **Cài đặt → Dữ liệu**.
 
 <table>
   <tr>
     <td width="33%" align="center">
-      <a href="assets/readme/zh-cn/setup-guide.png"><img src="assets/readme/zh-cn/setup-guide.png" alt="连接页和右下角的首次配置指引，展示接入 Muse 步骤与并排复制按钮"></a><br>
-      <sub>首次配置 · 接入 Muse</sub>
+      <a href="assets/readme/en/setup-guide.png"><img src="assets/readme/en/setup-guide.png" alt="Tab Kết nối với hướng dẫn cài đặt lần đầu, hiển thị bước Kết nối Muse và các nút sao chép"></a><br>
+      <sub>Cài đặt lần đầu · Kết nối Muse</sub>
     </td>
     <td width="33%" align="center">
-      <a href="assets/readme/zh-cn/file-access.png"><img src="assets/readme/zh-cn/file-access.png" alt="文件权限页，展示文件夹授权范围与本机命令执行沙箱开关"></a><br>
-      <sub>文件权限 · 授权范围与命令沙箱</sub>
+      <a href="assets/readme/en/file-access.png"><img src="assets/readme/en/file-access.png" alt="Tab Quyền truy cập tệp hiển thị các thư mục đã cho phép và công tắc sandbox giới hạn quyền ghi cho lệnh"></a><br>
+      <sub>Quyền truy cập tệp · Quyền và sandbox lệnh</sub>
     </td>
     <td width="33%" align="center">
-      <a href="assets/readme/zh-cn/settings.png"><img src="assets/readme/zh-cn/settings.png" alt="设置页，展示常规托盘选项与数据管理板块"></a><br>
-      <sub>设置 · 常规与数据管理</sub>
+      <a href="assets/readme/en/settings.png"><img src="assets/readme/en/settings.png" alt="Tab Cài đặt hiển thị tùy chọn khởi động/khay hệ thống và quản lý dữ liệu"></a><br>
+      <sub>Cài đặt · Chung &amp; Dữ liệu</sub>
     </td>
   </tr>
 </table>
 
-截图来自 MuseLink 界面，目录、地址和访问统计均为演示数据。
+Các ảnh chụp màn hình trên hiển thị giao diện MuseLink với thư mục mẫu, địa chỉ demo và hoạt động tệp mẫu.
 
-## 功能概览
+## Tính năng
 
-| 能力 | 可以做什么 |
+| Tính năng | Mô tả |
 | --- | --- |
-| 文件授权 | 选择指定文件夹及其子目录，或从本机固定磁盘中选择授权范围，默认保护凭证与敏感系统路径。 |
-| 本机文件工具 | 让 Muse 按文件名查找文件、列出目录、读取内容，并按需写入与建目录。 |
-| 受控命令执行 | 默认关闭；按需开启后，让 Muse 在授权项目子目录内运行开发工具与受控 PowerShell/cmd，运行于每工作区独立 SID 的 Windows 写受限沙箱与三档审批弹窗下。 |
-| 公网连接 | 默认使用 Tailscale Funnel，也支持 Cloudflare 命名隧道（自有域名）。 |
-| 专用凭证 | 在「连接」生成并复制 Muse 接入说明与专用令牌，在「设置 → 数据」轮换、撤销或定位令牌文件，日志自动脱敏令牌。 |
-| 桌面管理 | 按时间、结果、范围与关键词检索日志，在「设置 → 数据」查看占用、清除/导出（JSONL/CSV）日志与管理本机索引；支持应用内检查更新、右下角新版本提醒与同步更新日志弹窗，支持开机静默自启、关闭时最小化到托盘、退出自动回收全部托管子进程，支持简体中文 / English / 日本語。 |
+| Quyền truy cập tệp | Cho phép các thư mục đã chọn cùng thư mục con, hoặc chọn từ các ổ đĩa cố định trên máy, với khả năng bảo vệ sẵn cho thông tin đăng nhập và các đường dẫn hệ thống nhạy cảm. |
+| Công cụ tệp trên máy | Cho phép Muse tìm kiếm theo tên tệp, liệt kê thư mục, đọc tệp, đồng thời ghi hoặc tạo thư mục khi cần. |
+| Chạy lệnh có kiểm soát | Mặc định tắt; khi bật, cho phép Muse chạy công cụ phát triển và PowerShell/cmd có kiểm soát trong các thư mục con của dự án đã cho phép, dưới sandbox giới hạn quyền ghi của Windows cho từng workspace và hộp thoại phê duyệt 3 tầng trên máy. |
+| Kết nối công khai | Mặc định dùng Tailscale Funnel, hoặc chọn đường hầm có tên (named tunnel) của Cloudflare với tên miền riêng của bạn. |
+| Mã thông báo chuyên dụng | Tạo và sao chép hướng dẫn kết nối Muse cùng mã thông báo chuyên dụng trong **Kết nối**; xoay vòng, thu hồi hoặc xác định vị trí mã thông báo trong **Cài đặt → Dữ liệu**, nhật ký tự động che mã thông báo. |
+| Điều khiển trên desktop | Lọc và tìm kiếm nhật ký theo khoảng thời gian, kết quả, phạm vi và từ khóa; kiểm tra mức sử dụng ổ đĩa, xóa hoặc xuất nhật ký (`JSONL`/`CSV`), quản lý chỉ mục tệp trên máy trong **Cài đặt → Dữ liệu**; hỗ trợ kiểm tra cập nhật trong ứng dụng, thông báo cập nhật có thể tắt, cửa sổ nhật ký thay đổi/ghi chú phát hành đồng bộ trong ứng dụng, tự chạy ẩn khi khởi động, thu nhỏ xuống khay hệ thống khi đóng cửa sổ (có thể tùy chỉnh), dọn dẹp tiến trình con gọn gàng khi thoát, giao diện Tiếng Việt / English. |
 
-## 下载与安装
+## Tải xuống và cài đặt
 
-在 [GitHub Releases](https://github.com/Aenvo/MuseLink/releases/latest) 选择 Windows x64、Linux x64 或 macOS（Apple Silicon & Intel 通用版）安装文件（Windows 版本需要 WebView2）。
+Chọn bản Windows x64, Linux x64 hoặc macOS Universal (Apple Silicon & Intel) trong [GitHub Releases](https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/latest) (bản Windows cần có WebView2).
 
-| 版本 | 下载与启动 |
+| Bản build | Tải xuống và khởi chạy |
 | --- | --- |
-| Windows 免安装版 | 下载 `MuseLink-<version>-windows-x64-portable.zip`，完整解压后运行 `muse-connector.exe`（支持新版本提醒与一键跳转下载）。 |
-| Windows 安装版 | 下载 `MuseLink-<version>-windows-x64-setup.exe`，运行安装程序（支持在「关于 → 检查更新」应用内验签下载并自动重启升级）。 |
-| Linux AppImage | 下载 `MuseLink-<version>-linux-x64.AppImage`，赋予执行权限后直接运行（支持应用内验签下载并自动重启升级）。 |
-| Linux deb | 下载 `MuseLink-<version>-linux-x64.deb` 使用包管理器安装（支持新版本提醒、查看更新详情与跳转下载）。 |
-| macOS 安装镜像（通用版） | 下载 `MuseLink-<version>-macos-universal.dmg`，打开后将 `MuseLink.app` 拖入 `Applications`（支持 Apple Silicon 与 Intel，支持新版本提醒与跳转下载）。 |
-| macOS 便携包（通用版） | 下载 `MuseLink-<version>-macos-universal.app.zip`，解压后即可得到 `MuseLink.app`（免挂载镜像）。 |
+| Windows Portable | Tải `MuseLink-<version>-windows-x64-portable.zip`, giải nén toàn bộ gói, rồi chạy `muse-connector.exe` (hỗ trợ cảnh báo cập nhật kèm liên kết tải trực tiếp). |
+| Windows Installer | Tải `MuseLink-<version>-windows-x64-setup.exe` và chạy trình cài đặt (hỗ trợ cập nhật trong ứng dụng đã xác minh bằng Minisign với tự khởi động lại trong **Giới thiệu → Kiểm tra cập nhật**). |
+| Linux AppImage | Tải `MuseLink-<version>-linux-x64.AppImage`, cấp quyền thực thi rồi chạy trực tiếp (hỗ trợ cập nhật trong ứng dụng đã xác minh bằng Minisign với tự khởi động lại). |
+| Linux deb | Tải `MuseLink-<version>-linux-x64.deb` và cài đặt qua trình quản lý gói của bạn (hỗ trợ cảnh báo cập nhật, ghi chú phát hành và liên kết tải trực tiếp). |
+| macOS Installer (Universal) | Tải `MuseLink-<version>-macos-universal.dmg`, mở ra rồi kéo `MuseLink.app` vào `Applications` (Apple Silicon & Intel; hỗ trợ cảnh báo cập nhật và liên kết tải trực tiếp). |
+| macOS Portable (Universal) | Tải `MuseLink-<version>-macos-universal.app.zip` và giải nén để lấy `MuseLink.app` trực tiếp. |
 
-可用同一 Release 中的 `SHA256SUMS.txt` 校验下载文件。MuseLink 主程序及安装包尚未进行商业代码签名，Windows 可能提示未知发布者。
+Dùng tệp `SHA256SUMS.txt` trong cùng bản phát hành để xác minh tệp đã tải. Các tệp thực thi và trình cài đặt của MuseLink chưa được ký, vì vậy Windows có thể hiển thị cảnh báo nhà phát hành không xác định.
 
-> **macOS 首次启动特别提示（重要）：** 由于 macOS 包尚未经过 Apple 开发者签名与公证（Notarization），从浏览器下载后首次打开会被系统 Gatekeeper 拦截。请按以下两步放行：
-> 1. 先双击尝试打开一次 `MuseLink.app`，被拦截后打开 **系统设置 → 隐私与安全性**，向下滚动到「安全性」区域点击 **仍要打开**；
-> 2. 若在 macOS Sequoia（15+）上仍提示「已损坏，无法打开」，在终端执行一次清除下载隔离属性命令后即可正常打开：
+> **Lưu ý quan trọng khi khởi chạy lần đầu trên macOS:** Do bản macOS hiện chỉ được ký tạm (ad-hoc) và chưa được công chứng (notarize) bằng Apple Developer ID, Gatekeeper sẽ chặn bản tải từ trình duyệt khi khởi chạy lần đầu:
+> 1. Thử mở `MuseLink.app` một lần, sau đó vào **Cài đặt hệ thống → Quyền riêng tư & Bảo mật**, cuộn xuống phần **Bảo mật** và bấm **Vẫn mở**.
+> 2. Nếu macOS Sequoia (15+) vẫn báo ứng dụng "bị hỏng và không thể mở", hãy xóa thuộc tính cách ly tải xuống một lần trong Terminal:
 >    ```bash
 >    xattr -dr com.apple.quarantine /Applications/MuseLink.app
 >    ```
-> （如更偏好完全本地编译，也可参考下方 [从源码构建 → macOS](#macos)；Linux 同样支持 [从源码构建 → Linux](#linux)。）
+> (Bạn cũng có thể tự build từ mã nguồn — xem [Cài đặt từ mã nguồn → Linux](#linux) / [macOS](#macos) bên dưới.)
 
-## 使用指南
+## Cài đặt nhanh (1 lệnh)
 
-默认连接方式需要安装 [Tailscale for Windows](https://tailscale.com/download/windows) 并登录。
+Chỉ cần chạy một lệnh duy nhất để đi từ clone mã nguồn tới bản build hoàn chỉnh. Trước khi chạy, hãy chuẩn bị sẵn các công cụ cần thiết.
 
-1. 在「概览」或「连接」点击「开始指引」。
-2. 选择要授权的文件夹或磁盘。磁盘模式默认选中所有可用的本机固定磁盘，展开下拉框即可调整。
-3. 生成 Muse 专用令牌，按指引授权 Funnel、开启连接并验证公网入口。
-4. 保存这台电脑的设备名称，再把接入说明发给 Muse。确认 Muse 使用该名称创建或更新连接器，把专用令牌粘贴到 Muse 发来的安全卡片。
-5. 在授权范围内挑一份无敏感内容的文件试读，核对 Muse 返回的内容。
+**Điều kiện cần có trước:**
+- Windows: Git, Node.js 22.12 trở lên, pnpm, Rust (bộ công cụ MSVC), Visual Studio C++ Build Tools, WebView2.
+- macOS: Git, Node.js 22.12 trở lên, pnpm, Rust, Xcode Command Line Tools.
 
-接入多台电脑时，每台电脑使用不同的设备名称、独立的连接器和专用令牌。请在 Muse 中点名要访问的设备，例如「在笔记本上找 `hello.txt`」。在「连接」页可以修改设备名称。已接入的设备改名后，复制改名说明并粘贴给 Muse。收到 Muse 的回执后，待更新状态会自动清除。也可以在 Muse 确认新名称后，回到「连接」页手动确认。
+**Windows** (chạy trong PowerShell):
 
-第一次保存授权后，文件索引会在后台建立。在「设置 → 数据」可以查看本机数据、文件索引占用/重建、日志清除与导出以及令牌轮换与撤销。「设置 → 常规」可切换界面语言、开机静默自启及关闭窗口时最小化到托盘。
+```powershell
+git clone https://github.com/QuanLHK-FSC-HAG/muse-desktop.git; cd muse-desktop; pnpm -C muse-connector install --frozen-lockfile; pnpm -C muse-connector build; pnpm -C muse-connector tauri build --bundles nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+```
 
-## 权限与连接边界
+**macOS** (chạy trong Terminal):
 
-- **文件与敏感路径保护**：Muse 的操作受已保存的授权范围和当前 Windows 账户权限约束。默认排除凭证私钥目录（如 `~/.muse-bridge`、`~/.ssh`、`~/.aws`、`~/.gnupg`），并对系统目录、启动项、Shell Profile、`.gitconfig` 与程序自身目录启用默认写保护；文件读取与原子写入通过已校验的内核句柄完成。
-- **每工作区独立写受限沙箱**：命令执行默认关闭，可在「文件权限」按需开启（开启后请重新复制接入说明发给 Muse）。命令默认运行在 Windows 写受限沙箱（`CreateRestrictedToken(WRITE_RESTRICTED)` + `JobObject` 内存/进程数硬限制；执行超时由运行时轮询强制，并非 JobObject 的时间限制）中，按工作区路径派生独立 SID，写入范围限于当次指定的具体项目子目录与单任务隔离临时目录（禁止直接对盘符根目录执行，不同项目与父子目录之间互不可写）；但需注意，受限令牌同时包含 `Everyone`（S-1-1-0）与 `RESTRICTED`（S-1-5-12）SID，凡对这些 SID 开放写权限的位置（例如对 `Everyone` 可写的共享文件夹或自定义目录）同样可写。沙箱仅限制写入、不隔离读取，读取以当前执行用户的权限进行；同时剥离内部环境变量、失败即拒（绝不静默降级无沙箱）。
-- **三档风险分流与本机置顶审批**：
-  - **自动放行**：项目内常见只读与标准开发构建/测试命令（如 `git status`/`diff`/`log`、`cargo test`/`check`、`pnpm build`、`pytest` 等），快速命令在短等待内直接返回 HTTP 200 与完整输出；纯只读直调命令不触碰工作区写权限。
-  - **项目会话免打扰**：首次在某项目目录内使用 `powershell`/`cmd`、安装/变更依赖或 `git push` 时，自动唤醒并临时置顶本机审批窗（120 秒未确认自动拒绝），支持通过 `GET /agent/v1/exec/<job_id>?wait_ms=20000` 长轮询实时感知审批与执行结果（无需回到聊天手动回复），可选择「仅允许这一次」或「本次会话允许该项目」（4 小时有效、按目录严格隔离，可在「文件权限 → 收回会话授权」一键撤销）。
-  - **强制单次确认**：触碰敏感目录、命令含跨目录路径（`..`）、强制推送、递归/强制删除、系统管理工具、混淆脚本或显式请求 `unsandboxed` 时，始终要求单次确认，不提供会话免打扰。
-- **紧急中止与审计清理**：关闭命令执行开关、暂停连接、轮换或撤销令牌时，会立即中止全部运行中命令与待审批请求并强杀进程树；审计与运行日志自动脱敏 `mfa_` 专用令牌，支持在「日志」页按「文件」「命令执行」筛选；应用退出时通过 Windows JobObject 自动回收托管的 `Everything.exe`、`cloudflared` 与命令子进程。
-- **权限切换与旧版兼容**：首次保存文件授权时，Muse 默认可搜索、读取和写入所选范围。切换到指定文件夹时，只保留原授权范围覆盖的操作；从文件夹切换到磁盘时，需要确认对所选磁盘启用全部操作。旧版 File Bridge 的只读配置仍适用于旧接口。
-- **连接与令牌管理**：把专用令牌填进 Muse 的安全卡片。需要停止访问时，可以暂停连接或撤销令牌；轮换后需要在安全卡片里更新令牌。Cloudflare 命名隧道需要账户下的可用域名，切换提供方导致公网地址变化时需更新 Muse 中的连接地址。
-- **文件大小限制与大文件读取**：新版 `/agent/v1/read` 整文件 JSON 读取上限为 **10 MiB**；同时支持 `offset`/`limit` 分片读取（对文件总大小**无硬上限**，JSON 单片默认 2 MiB、上限 4 MiB，配合 `if_match` / `ETag` 防止中途变更）以及 `raw=1` 原始二进制直传（无 Base64 膨胀，单次上限 32 MiB，超过 4 MiB 推荐按 4 MiB 分片，兼顾速度与隧道稳定性）。单文件写入上限为 **10 MiB**，旧版 `/api/read` 保持 **2 MiB** 以兼容 v0.3 协议。
+```bash
+git clone https://github.com/QuanLHK-FSC-HAG/muse-desktop.git && cd muse-desktop && pnpm -C muse-connector install --frozen-lockfile && pnpm -C muse-connector build && pnpm -C muse-connector tauri build --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'
+```
 
-## 从源码构建
+> Lưu ý: bản build tự biên dịch trên máy chưa được ký, vì vậy Windows có thể cảnh báo nhà phát hành không xác định, còn macOS có thể bị Gatekeeper chặn — hãy làm theo hướng dẫn xử lý trong phần [Tải xuống và cài đặt](#tải-xuống-và-cài-đặt) ở trên.
+
+## Bắt đầu nhanh
+
+Với phương thức kết nối mặc định, hãy cài đặt [Tailscale for Windows](https://tailscale.com/download/windows) và đăng nhập.
+
+1. Trong **Tổng quan** hoặc **Kết nối**, chọn **Bắt đầu hướng dẫn**.
+2. Chọn thư mục hoặc ổ đĩa cần cho phép. Ở chế độ ổ đĩa, tất cả ổ đĩa cố định trên máy đều được chọn mặc định. Mở menu để thu hẹp lựa chọn.
+3. Tạo mã thông báo Muse. Làm theo hướng dẫn để cho phép Funnel, bắt đầu kết nối và xác minh điểm truy cập công khai.
+4. Lưu tên thiết bị cho máy tính này rồi gửi hướng dẫn kết nối cho Muse. Xác nhận Muse dùng tên đó để tạo hoặc cập nhật trình kết nối, sau đó dán mã thông báo vào thẻ bảo mật mà Muse gửi lại.
+5. Chọn một tệp không chứa nội dung nhạy cảm trong phạm vi đã cho phép và kiểm tra nội dung mà Muse trả về.
+
+Khi kết nối nhiều máy tính, hãy đặt cho mỗi máy một tên thiết bị khác nhau, một trình kết nối riêng và một mã thông báo riêng. Hãy gọi tên thiết bị khi nhờ Muse, ví dụ: "Tìm `hello.txt` trên Laptop". Để đổi tên một thiết bị đã kết nối, hãy lưu tên mới trong **Kết nối**, sau đó sao chép hướng dẫn đổi tên và dán vào Muse. Trạng thái chờ sẽ được xóa khi Muse gửi xác nhận. Bạn cũng có thể kiểm tra tên mới trong Muse rồi xác nhận thủ công trong **Kết nối**.
+
+Quá trình lập chỉ mục tệp bắt đầu chạy nền sau lần đầu bạn lưu quyền. Quản lý dữ liệu trên máy, mức sử dụng/tái tạo chỉ mục tệp, dọn dẹp/xuất nhật ký và xoay vòng/thu hồi mã thông báo trong **Cài đặt → Dữ liệu**. Cấu hình ngôn ngữ hiển thị, tự chạy ẩn khi khởi động và thu nhỏ xuống khay hệ thống khi đóng cửa sổ trong **Cài đặt → Chung**.
+
+## Giới hạn quyền truy cập và kết nối
+
+- **Bảo vệ tệp & đường dẫn nhạy cảm**: Mọi thao tác tệp của Muse đều tuân theo phạm vi truy cập đã lưu và quyền của tài khoản Windows hiện tại. Các thư mục chứa thông tin đăng nhập (như `~/.muse-bridge`, `~/.ssh`, `~/.aws` và `~/.gnupg`) được loại trừ mặc định, còn thư mục hệ thống, thư mục Startup, shell profile, `.gitconfig` và thư mục của ứng dụng được bảo vệ chống ghi mặc định. Việc đọc và ghi nguyên tử (atomic write) được xác minh qua các handle hệ điều hành đã mở.
+- **Sandbox giới hạn quyền ghi cho từng workspace**: Tính năng chạy lệnh trên máy mặc định tắt và có thể bật trong **Quyền truy cập tệp** (sau khi bật, hãy sao chép lại hướng dẫn cài đặt gửi cho Muse). Lệnh chạy trong sandbox giới hạn quyền ghi của Windows (`CreateRestrictedToken(WRITE_RESTRICTED)` + giới hạn cứng bộ nhớ và số tiến trình của `JobObject`; thời gian chờ thực thi được ép buộc bằng vòng lặp kiểm tra của runtime, không phải bằng giới hạn thời gian của Job Object) với một SID duy nhất suy ra từ SHA-256 cho mỗi workspace. Quyền ghi bị giới hạn trong thư mục con của dự án được chỉ định và một thư mục tạm riêng cho từng công việc (thư mục gốc của ổ đĩa bị từ chối, các thư mục ngang hàng hoặc thư mục cha không thể ghi vào nhau). Tuy nhiên, lưu ý rằng mã thông báo giới hạn cũng bao gồm các SID `Everyone` (S-1-1-0) và `RESTRICTED` (S-1-5-12), vì vậy mọi vị trí cấp quyền ghi cho các SID này (như thư mục chia sẻ cho phép mọi người ghi hoặc thư mục có ACL tùy chỉnh) vẫn có thể ghi được. Sandbox chỉ giới hạn quyền ghi; việc đọc không bị cô lập và chạy với quyền của người dùng đang thực thi. Các biến môi trường nội bộ bị loại bỏ, và nếu khởi tạo sandbox thất bại thì hệ thống từ chối chạy chứ không âm thầm chuyển sang chế độ không có sandbox.
+- **Mô hình rủi ro 3 tầng & hộp thoại phê duyệt tự bật lên**:
+  - **Tự động cho phép**: Các lệnh chỉ đọc thông thường và lệnh build/kiểm thử của dự án (như `git status`/`diff`/`log`, `cargo test`/`check`, `pnpm build`, `pytest`) chạy mà không làm phiền bạn và trả về HTTP 200 ngay khi hoàn thành nhanh; các lệnh trực tiếp thuần chỉ đọc bỏ qua hoàn toàn ACL ghi của workspace.
+  - **Phê duyệt theo phiên cho từng dự án**: Lần đầu dùng `powershell`/`cmd`, cài đặt/cập nhật gói hoặc `git push` trong một dự án sẽ đánh thức cửa sổ MuseLink lên trên cùng (hết 120 giây không xác nhận sẽ mặc định từ chối) với long-polling qua `GET /agent/v1/exec/<job_id>?wait_ms=20000` để Muse nhận phê duyệt và kết quả ngay lập tức mà không cần chờ trả lời thủ công trong chat. Chọn **Cho phép một lần** hoặc **Cho phép dự án trong phiên này** (hiệu lực 4 giờ, giới hạn chặt theo từng thư mục, có thể thu hồi bất cứ lúc nào qua **Thu hồi quyền đã cấp trong phiên** trong **Quyền truy cập tệp**).
+  - **Luôn cần xác nhận một lần**: Các đường dẫn nhạy cảm, truy cập thư mục cha (`..`), force push, xóa đệ quy/bắt buộc, công cụ quản trị hệ thống, script bị làm rối, hoặc yêu cầu `unsandboxed` luôn cần một lần phê duyệt riêng và không được dùng quyền theo phiên.
+- **Công tắc ngắt khẩn cấp, che mã thông báo và dọn dẹp gọn gàng**: Tắt tính năng chạy lệnh, tạm dừng kết nối, hoặc xoay vòng/thu hồi mã thông báo sẽ ngay lập tức hủy các lệnh đang chạy và các phê duyệt đang chờ, đồng thời kết thúc cây tiến trình con. Nhật ký kiểm tra và nhật ký vận hành tự động che các mã thông báo `mfa_` và có thể lọc theo **Tệp** hoặc **Chạy lệnh**. Thoát MuseLink sẽ dọn dẹp gọn gàng các tiến trình con được quản lý gồm `Everything.exe`, `cloudflared` và các lệnh con qua Windows JobObjects.
+- **Thay đổi quyền & tương thích với phiên bản cũ**: Khi bạn cho phép truy cập tệp lần đầu, Muse có thể tìm kiếm, đọc và ghi trong phạm vi đó. Chuyển sang các thư mục đã chọn chỉ giữ lại các thao tác thuộc phạm vi đã cấp trước đó; chuyển từ thư mục sang ổ đĩa cần xác nhận bật mọi thao tác trên các ổ đĩa đã chọn. Cài đặt chỉ đọc cũ của File Bridge vẫn áp dụng cho API cũ.
+- **Mã thông báo & đường hầm**: Nhập mã thông báo chuyên dụng vào thẻ bảo mật của Muse. Tạm dừng kết nối hoặc thu hồi mã thông báo để dừng quyền truy cập, và cập nhật thẻ bảo mật sau khi xoay vòng mã. Đường hầm có tên của Cloudflare cần một tên miền khả dụng trong tài khoản của bạn; hãy cập nhật URL trong Muse mỗi khi đổi nhà cung cấp làm thay đổi điểm truy cập công khai.
+- **Giới hạn kích thước tệp & đọc tệp lớn**: `/agent/v1/read` hỗ trợ đọc toàn bộ tệp dạng JSON tối đa **10 MiB**, cộng thêm đọc theo đoạn với `offset`/`limit` và **không giới hạn cứng tổng kích thước tệp** (mặc định 2 MiB / tối đa 4 MiB cho mỗi đoạn JSON, kèm kiểm tra nhất quán bằng `if_match` / `ETag`) và truyền phát nhị phân thô với `raw=1` (không tốn thêm dung lượng do Base64, tối đa 32 MiB mỗi yêu cầu; trên 4 MiB nên dùng đoạn 4 MiB để đường hầm ổn định hơn). Ghi một tệp giới hạn ở **10 MiB**, còn API cũ `/api/read` vẫn giữ mức **2 MiB** để tương thích với v0.3.
+
+## Cài đặt từ mã nguồn
 
 ### Windows
 
-准备 Windows、WebView2、Node.js 22.12 或更新版本、pnpm、Rust MSVC 工具链与 Visual Studio C++ Build Tools。在仓库根目录运行下面的命令启动开发环境。
+Bạn cần Windows, WebView2, Node.js 22.12 trở lên, pnpm, bộ công cụ Rust MSVC và Visual Studio C++ Build Tools. Chạy các lệnh sau từ thư mục gốc của repository để bắt đầu phát triển.
 
 ```powershell
 pnpm -C muse-connector install --frozen-lockfile
 pnpm -C muse-connector tauri dev
 ```
 
-开发模式使用独立的本机配置与模拟连接。以下命令用于构建前端、运行测试和生成 NSIS 安装包。
+Chế độ phát triển dùng cài đặt riêng trên máy và kết nối mô phỏng. Các lệnh sau build giao diện, chạy kiểm thử và tạo trình cài đặt NSIS.
 
 ```powershell
 pnpm -C muse-connector build
@@ -126,18 +148,18 @@ cargo test --manifest-path muse-connector/src-tauri/Cargo.toml --locked
 pnpm -C muse-connector tauri build --bundles nsis
 ```
 
-安装包输出在 `muse-connector/src-tauri/target/release/bundle/nsis/`。如未配置更新签名私钥 `TAURI_SIGNING_PRIVATE_KEY`，本地构建未签名安装包请附加 `--config '{\"bundle\":{\"createUpdaterArtifacts\":false}}'`；如只需 EXE，运行 `pnpm -C muse-connector tauri build --no-bundle`，输出为 `muse-connector/src-tauri/target/release/muse-connector.exe`。
+Trình cài đặt được ghi vào `muse-connector/src-tauri/target/release/bundle/nsis/`. Nếu không có `TAURI_SIGNING_PRIVATE_KEY`, hãy thêm `--config '{\"bundle\":{\"createUpdaterArtifacts\":false}}'` để tạo trình cài đặt local chưa ký; hoặc chạy `pnpm -C muse-connector tauri build --no-bundle` để chỉ tạo `muse-connector/src-tauri/target/release/muse-connector.exe`.
 
 ### Linux
 
-需要 Rust 工具链、Node.js 22.12 或更新版本、pnpm，以及系统依赖包：`build-essential`、`pkg-config`、`libwebkit2gtk-4.1-dev`、`libgtk-3-dev`、`libayatana-appindicator3-dev`、`librsvg2-dev`、`libsoup-3.0-dev`、`libxdo-dev`、`libssl-dev`。在 Debian/Ubuntu 上可执行：
+Bạn cần bộ công cụ Rust, Node.js 22.12 trở lên, pnpm và các gói hệ thống sau: `build-essential`, `pkg-config`, `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libsoup-3.0-dev`, `libxdo-dev` và `libssl-dev`. Trên Debian/Ubuntu:
 
 ```bash
 sudo apt install build-essential pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev \
   libayatana-appindicator3-dev librsvg2-dev libsoup-3.0-dev libxdo-dev libssl-dev
 ```
 
-在仓库根目录运行：
+Từ thư mục gốc của repository:
 
 ```bash
 pnpm -C muse-connector install --frozen-lockfile
@@ -146,15 +168,15 @@ cargo test --manifest-path muse-connector/src-tauri/Cargo.toml --locked
 pnpm -C muse-connector tauri build --no-bundle
 ```
 
-发布二进制位于 `muse-connector/src-tauri/target/release/muse-connector`。本地界面开发同样使用 `pnpm -C muse-connector tauri dev`（与 Windows 相同的隔离配置）。
+Tệp nhị phân phát hành được ghi vào `muse-connector/src-tauri/target/release/muse-connector`. Để phát triển giao diện trên máy, dùng `pnpm -C muse-connector tauri dev` (cùng cấu hình tách biệt như trên Windows).
 
-**配置：** 在 Linux 上安装 Tailscale 后，需执行一次 `sudo tailscale set --operator=$USER`，否则应用无法配置 Funnel（serve 配置会被拒绝）。
+**Cài đặt:** cài Tailscale cho Linux rồi chạy `sudo tailscale set --operator=$USER` một lần; nếu không, ứng dụng không thể cấu hình Funnel (cấu hình serve bị từ chối).
 
-**限制：** 沙箱命令执行（`exec`）目前仅支持 Windows；在 Linux 上保持关闭并以失败收口。
+**Giới hạn:** tính năng chạy lệnh trong sandbox (`exec`) chỉ có trên Windows; trên Linux nó luôn tắt và thất bại một cách an toàn (fail closed).
 
 ### macOS
 
-需要 Rust 工具链、Node.js 22.12 或更新版本、pnpm，以及 Xcode Command Line Tools（`xcode-select --install`）。在仓库根目录运行：
+Bạn cần bộ công cụ Rust, Node.js 22.12 trở lên, pnpm và Xcode Command Line Tools (`xcode-select --install`). Từ thư mục gốc của repository:
 
 ```bash
 pnpm -C muse-connector install --frozen-lockfile
@@ -163,16 +185,16 @@ cargo test --manifest-path muse-connector/src-tauri/Cargo.toml --locked
 pnpm -C muse-connector tauri build --bundles app --config '{"bundle":{"createUpdaterArtifacts":false}}'
 ```
 
-应用包输出在 `muse-connector/src-tauri/target/release/bundle/macos/`。如只需二进制，运行 `pnpm -C muse-connector tauri build --no-bundle`，输出为 `muse-connector/src-tauri/target/release/muse-connector`。本地界面开发同样使用 `pnpm -C muse-connector tauri dev`（与 Windows 相同的隔离配置）。
+Gói ứng dụng được ghi vào `muse-connector/src-tauri/target/release/bundle/macos/`. Chạy `pnpm -C muse-connector tauri build --no-bundle` để chỉ tạo tệp nhị phân tại `muse-connector/src-tauri/target/release/muse-connector`. Để phát triển giao diện trên máy, dùng `pnpm -C muse-connector tauri dev` (cùng cấu hình tách biệt như trên Windows).
 
-**配置：** 从官网或 Mac App Store 安装 Tailscale 应用并登录即可；应用会自动发现应用包内的命令行工具（`/Applications/Tailscale.app/Contents/MacOS/Tailscale`），Homebrew 安装的 `tailscale` / `cloudflared`（`/opt/homebrew/bin`）同样会被发现。
+**Cài đặt:** cài ứng dụng Tailscale từ trang web hoặc Mac App Store rồi đăng nhập; ứng dụng tự phát hiện CLI trong gói ứng dụng (`/Applications/Tailscale.app/Contents/MacOS/Tailscale`), và các bản cài Tailscale / `cloudflared` qua Homebrew (`/opt/homebrew/bin`) cũng được phát hiện.
 
-**限制：** 沙箱命令执行（`exec`）目前仅支持 Windows；在 macOS 上保持关闭并以失败收口。macOS 构建目前未签名、未公证，仅供本地从源码构建运行；从浏览器下载的应用包可能会被 Gatekeeper 拦截。
+**Giới hạn:** tính năng chạy lệnh trong sandbox (`exec`) chỉ có trên Windows; trên macOS nó luôn tắt và thất bại một cách an toàn (fail closed). Bản build macOS hiện chưa được ký và chưa công chứng, chỉ dùng để tự build từ mã nguồn trên máy; gói tải từ trình duyệt có thể bị Gatekeeper chặn.
 
-## 社区
+## Cộng đồng
 
-本项目链接认可 [LINUX DO](https://linux.do/) 社区，并在社区分享与交流。欢迎通过 GitHub Issues 提交可公开的问题、兼容性反馈和功能建议。
+Dự án này liên kết và ghi nhận cộng đồng [LINUX DO](https://linux.do/), nơi dự án được chia sẻ và thảo luận. Các báo cáo lỗi công khai, phản hồi tương thích và đề xuất tính năng đều được chào đón qua GitHub Issues.
 
-## 许可证与致谢
+## Giấy phép và lời cảm ơn
 
-本项目采用 [MIT License](./LICENSE) 开源。旧版文件接口基于 [muse-file-bridge](https://github.com/TTNAN/muse-file-bridge) v0.3 协议；第三方许可与随包组件声明见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
+MuseLink được phát hành mã nguồn mở theo [Giấy phép MIT](./LICENSE). API tệp cũ dựa trên giao thức [muse-file-bridge](https://github.com/TTNAN/muse-file-bridge) v0.3. Xem [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) để biết giấy phép của bên thứ ba và thông báo về các tệp nhị phân đi kèm.

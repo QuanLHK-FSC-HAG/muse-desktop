@@ -62,7 +62,7 @@ export default function Settings({
             <Field orientation="horizontal">
               <FieldLabel htmlFor="display-language">{t("界面语言")}</FieldLabel>
               <Select
-                value={s.desktop.language ?? "zh-CN"}
+                value={s.desktop.language ?? "vi"}
                 disabled={!!busy}
                 onValueChange={(language: Language) => void run(t("正在切换界面语言"), "set_language", { language })}
               >
@@ -70,9 +70,8 @@ export default function Settings({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="zh-CN"><span lang="zh-CN">简体中文</span></SelectItem>
+                  <SelectItem value="vi"><span lang="vi">Tiếng Việt</span></SelectItem>
                   <SelectItem value="en"><span lang="en">English</span></SelectItem>
-                  <SelectItem value="ja"><span lang="ja">日本語</span></SelectItem>
                 </SelectContent>
               </Select>
             </Field>
