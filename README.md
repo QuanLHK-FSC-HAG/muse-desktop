@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="README.vi.md">Tiếng Việt</a> · <a href="README.en.md">English</a> ·
+  <a href="README.md">Tiếng Việt</a> · <a href="README.en.md">English</a> ·
   <a href="https://github.com/QuanLHK-FSC-HAG/muse-desktop/releases/latest">Tải bản mới nhất</a> ·
   <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> · <a href="#cài-đặt-từ-mã-nguồn">Cài đặt từ mã nguồn</a> ·
-  <a href="CHANGELOG.en.md">Nhật ký thay đổi</a>
+  <a href="CHANGELOG.md">Nhật ký thay đổi</a>
 </p>
 
 <p align="center">
@@ -20,6 +20,8 @@
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&amp;logoColor=white">
   <a href="./LICENSE"><img alt="Giấy phép MIT" src="https://img.shields.io/badge/License-MIT-green"></a>
 </p>
+
+<p align="center"><em>Bản địa hoá tiếng Việt bởi QuanLHK with AI.</em></p>
 
 ![Tổng quan MuseLink hiển thị trạng thái kết nối, điểm truy cập công khai và hoạt động tệp](assets/readme/en/overview.png)
 
